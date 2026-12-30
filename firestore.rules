@@ -1,0 +1,237 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'rahmankashful4@gmail.com'
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOrderOwner(data) {
+      return isVerified() && data.ownerUid == request.auth.uid;
+    }
+
+    function hasValidOrderCombination(data) {
+      return (data.orderType == 'set_individu' && data.chargeType == 'harga_set' && data.ingredientProvider == 'tidak_berkenaan')
+        || (data.orderType == 'katering' && data.chargeType == 'sebut_harga_katering' && data.ingredientProvider == 'tidak_berkenaan')
+        || (data.orderType == 'upah_memasak' && data.chargeType == 'upah_memasak_sahaja' && data.ingredientProvider == 'pihak_legen');
+    }
+
+    // --- Validation Blueprints ---
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'refCode', 'ownerUid', 'orderType', 'customerName', 'customerPhone',
+          'eventDate', 'deliveryMethod', 'deliveryAddress', 'eventType',
+          'menuChoice', 'quantity', 'unitPrice', 'estimatedTotal', 'quotedTotal',
+          'ingredientProvider', 'chargeType', 'notes', 'adminNotes', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'refCode', 'ownerUid', 'orderType', 'customerName', 'customerPhone',
+          'eventDate', 'deliveryMethod', 'deliveryAddress', 'eventType',
+          'menuChoice', 'quantity', 'unitPrice', 'estimatedTotal', 'quotedTotal',
+          'ingredientProvider', 'chargeType', 'notes', 'adminNotes', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && data.refCode is string && data.refCode.size() >= 4 && data.refCode.size() <= 32 && data.refCode.matches('^[A-Z0-9\\-]+$')
+        && data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 && data.ownerUid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.orderType in ['set_individu', 'katering', 'upah_memasak']
+        && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 120
+        && data.customerPhone is string && data.customerPhone.size() >= 7 && data.customerPhone.size() <= 24 && data.customerPhone.matches('^[0-9+\\-\\s()]+$')
+        && data.eventDate is string && data.eventDate.size() == 10 && data.eventDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.deliveryMethod in ['ambil_sendiri', 'penghantaran']
+        && data.deliveryAddress is string && data.deliveryAddress.size() <= 300
+        && data.eventType is string && data.eventType.size() <= 80
+        && data.menuChoice is string && data.menuChoice.size() >= 2 && data.menuChoice.size() <= 160
+        && data.quantity is number && data.quantity >= 1 && data.quantity <= 5000
+        && data.unitPrice is number && data.unitPrice >= 0 && data.unitPrice <= 10000
+        && data.estimatedTotal is number && data.estimatedTotal >= 0 && data.estimatedTotal <= 1000000
+        && data.quotedTotal is number && data.quotedTotal >= 0 && data.quotedTotal <= 1000000
+        && data.ingredientProvider in ['tidak_berkenaan', 'pihak_legen']
+        && data.chargeType in ['harga_set', 'sebut_harga_katering', 'upah_memasak_sahaja']
+        && hasValidOrderCombination(data)
+        && data.notes is string && data.notes.size() <= 500
+        && data.adminNotes is string && data.adminNotes.size() <= 500
+        && data.status in ['menunggu_pengesahan', 'sebut_harga_dihantar', 'disahkan', 'sedang_disediakan', 'selesai', 'dibatalkan']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBusinessSettings(data) {
+      return data.keys().hasAll([
+          'businessName', 'tagline', 'whatsappNumber', 'singleSetPrice',
+          'cateringPriceMode', 'deliveryPolicy', 'upahIngredientPolicy',
+          'upahChargePolicy', 'pickupLocation', 'updatedAt', 'updatedBy'
+        ])
+        && data.keys().hasOnly([
+          'businessName', 'tagline', 'whatsappNumber', 'singleSetPrice',
+          'cateringPriceMode', 'deliveryPolicy', 'upahIngredientPolicy',
+          'upahChargePolicy', 'pickupLocation', 'updatedAt', 'updatedBy'
+        ])
+        && data.businessName is string && data.businessName.size() >= 2 && data.businessName.size() <= 100
+        && data.tagline is string && data.tagline.size() >= 2 && data.tagline.size() <= 160
+        && data.whatsappNumber is string && data.whatsappNumber.size() >= 9 && data.whatsappNumber.size() <= 20 && data.whatsappNumber.matches('^[0-9]+$')
+        && data.singleSetPrice is number && data.singleSetPrice >= 1 && data.singleSetPrice <= 1000
+        && data.cateringPriceMode is string && data.cateringPriceMode.size() >= 2 && data.cateringPriceMode.size() <= 120
+        && data.deliveryPolicy is string && data.deliveryPolicy.size() >= 2 && data.deliveryPolicy.size() <= 160
+        && data.upahIngredientPolicy is string && data.upahIngredientPolicy.size() >= 2 && data.upahIngredientPolicy.size() <= 160
+        && data.upahChargePolicy is string && data.upahChargePolicy.size() >= 2 && data.upahChargePolicy.size() <= 160
+        && data.pickupLocation is string && data.pickupLocation.size() <= 200
+        && data.updatedAt is timestamp
+        && data.updatedBy is string && data.updatedBy.size() <= 128;
+    }
+
+    function isValidMenuPackage(data) {
+      return data.keys().hasAll([
+          'title', 'category', 'subtitle', 'description', 'priceLabel',
+          'unitPrice', 'isQuoteOnly', 'featured', 'sortOrder', 'imageUrl', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'category', 'subtitle', 'description', 'priceLabel',
+          'unitPrice', 'isQuoteOnly', 'featured', 'sortOrder', 'imageUrl', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 100
+        && data.category in ['set_individu', 'katering', 'upah_memasak', 'lauk_tambahan']
+        && data.subtitle is string && data.subtitle.size() <= 140
+        && data.description is string && data.description.size() <= 400
+        && data.priceLabel is string && data.priceLabel.size() <= 60
+        && data.unitPrice is number && data.unitPrice >= 0 && data.unitPrice <= 10000
+        && data.isQuoteOnly is bool
+        && data.featured is bool
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 100
+        && data.imageUrl is string && data.imageUrl.size() <= 300
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'addedAt'])
+        && data.keys().hasOnly(['email', 'addedAt'])
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.addedAt is timestamp;
+    }
+
+    // --- Collection: orders ---
+    match /orders/{orderId} {
+      allow get: if isVerified() && isValidId(orderId) && (isAdmin() || isOrderOwner(existing()));
+      allow list: if isVerified() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+
+      allow create: if isVerified()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().ownerUid == request.auth.uid
+        && incoming().status == 'menunggu_pengesahan'
+        && incoming().quotedTotal == 0
+        && incoming().adminNotes == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().refCode == existing().refCode
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'quotedTotal', 'adminNotes', 'updatedAt']))
+          || (
+            isOrderOwner(existing())
+            && existing().status == 'menunggu_pengesahan'
+            && incoming().status == 'dibatalkan'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    // --- Collection: settings (public pricing/policy read, admin write) ---
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if true;
+
+      allow create: if isAdmin()
+        && isValidId(settingId)
+        && isValidBusinessSettings(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().updatedBy == request.auth.uid;
+
+      allow update: if isAdmin()
+        && isValidId(settingId)
+        && isValidBusinessSettings(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().updatedBy == request.auth.uid
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'businessName', 'tagline', 'whatsappNumber', 'singleSetPrice',
+          'cateringPriceMode', 'deliveryPolicy', 'upahIngredientPolicy',
+          'upahChargePolicy', 'pickupLocation', 'updatedAt', 'updatedBy'
+        ]);
+
+      allow delete: if false;
+    }
+
+    // --- Collection: packages (public menu read, admin write) ---
+    match /packages/{packageId} {
+      allow get: if isValidId(packageId);
+      allow list: if true;
+
+      allow create: if isAdmin()
+        && isValidId(packageId)
+        && isValidMenuPackage(incoming())
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(packageId)
+        && isValidMenuPackage(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'subtitle', 'description', 'priceLabel',
+          'unitPrice', 'isQuoteOnly', 'featured', 'sortOrder', 'imageUrl', 'updatedAt'
+        ]);
+
+      allow delete: if isAdmin() && isValidId(packageId);
+    }
+
+    // --- Collection: admins (strictly admin-managed) ---
+    match /admins/{adminId} {
+      allow get: if isVerified() && isValidId(adminId) && (adminId == request.auth.uid || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isAdmin()
+        && isValidId(adminId)
+        && isValidAdminUser(incoming())
+        && incoming().addedAt == request.time;
+
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(adminId);
+    }
+  }
+}

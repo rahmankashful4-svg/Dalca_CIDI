@@ -1,0 +1,6 @@
+{
+  "name": "Dalca Kampung Pisang LEGEND",
+  "description": "Sistem tempahan dan perniagaan rasmi Dalca Kampung Pisang LEGEND @ Batu Gajah — Rasa Legenda, Kelezatan Tiada Tandingan. Set RM25, katering majlis, dan pakej upah memasak dengan tempahan WhatsApp dan dashboard admin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

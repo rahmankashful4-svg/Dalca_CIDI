@@ -1,0 +1,319 @@
+{
+  "entities": {
+    "Order": {
+      "title": "Order",
+      "description": "Tempahan pelanggan bagi Set Individu RM25, Katering Majlis, atau Pakej Upah Memasak LEGEN.",
+      "type": "object",
+      "properties": {
+        "refCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$",
+          "description": "Nombor rujukan unik tempahan."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID pemilik tempahan."
+        },
+        "orderType": {
+          "type": "string",
+          "enum": ["set_individu", "katering", "upah_memasak"],
+          "description": "Kategori tempahan."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Nama penuh pelanggan."
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24,
+          "pattern": "^[0-9+\\-\\s()]+$",
+          "description": "Nombor telefon / WhatsApp pelanggan."
+        },
+        "eventDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Tarikh diperlukan dalam format YYYY-MM-DD."
+        },
+        "deliveryMethod": {
+          "type": "string",
+          "enum": ["ambil_sendiri", "penghantaran"],
+          "description": "Pilihan pengambilan atau penghantaran."
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Alamat majlis atau lokasi penghantaran jika berkenaan."
+        },
+        "eventType": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Jenis majlis seperti Perkahwinan, Kenduri Kesyukuran, atau Tempahan Harian."
+        },
+        "menuChoice": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Pilihan menu utama."
+        },
+        "quantity": {
+          "type": "number",
+          "description": "Jumlah bungkus set atau bilangan tetamu."
+        },
+        "unitPrice": {
+          "type": "number",
+          "description": "Harga satu unit dalam RM (0 bagi pakej sebut harga)."
+        },
+        "estimatedTotal": {
+          "type": "number",
+          "description": "Anggaran jumlah dalam RM (0 bagi pakej sebut harga)."
+        },
+        "quotedTotal": {
+          "type": "number",
+          "description": "Harga sebut harga rasmi yang ditetapkan oleh admin dalam RM."
+        },
+        "ingredientProvider": {
+          "type": "string",
+          "enum": ["tidak_berkenaan", "pihak_legen"],
+          "description": "Pihak yang menyediakan bahan mentah."
+        },
+        "chargeType": {
+          "type": "string",
+          "enum": ["harga_set", "sebut_harga_katering", "upah_memasak_sahaja"],
+          "description": "Jenis caj tempahan."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Catatan tambahan daripada pelanggan."
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Catatan dalaman atau maklum balas sebut harga daripada admin."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "menunggu_pengesahan",
+            "sebut_harga_dihantar",
+            "disahkan",
+            "sedang_disediakan",
+            "selesai",
+            "dibatalkan"
+          ],
+          "description": "Status semasa tempahan."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Masa tempahan dicipta (serverTimestamp)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Masa kemas kini terakhir (serverTimestamp)."
+        }
+      },
+      "required": [
+        "refCode",
+        "ownerUid",
+        "orderType",
+        "customerName",
+        "customerPhone",
+        "eventDate",
+        "deliveryMethod",
+        "deliveryAddress",
+        "eventType",
+        "menuChoice",
+        "quantity",
+        "unitPrice",
+        "estimatedTotal",
+        "quotedTotal",
+        "ingredientProvider",
+        "chargeType",
+        "notes",
+        "adminNotes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Tetapan harga, polisi perniagaan dan nombor WhatsApp rasmi.",
+      "type": "object",
+      "properties": {
+        "businessName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 20,
+          "pattern": "^[0-9]+$"
+        },
+        "singleSetPrice": {
+          "type": "number"
+        },
+        "cateringPriceMode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "deliveryPolicy": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "upahIngredientPolicy": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "upahChargePolicy": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "pickupLocation": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "businessName",
+        "tagline",
+        "whatsappNumber",
+        "singleSetPrice",
+        "cateringPriceMode",
+        "deliveryPolicy",
+        "upahIngredientPolicy",
+        "upahChargePolicy",
+        "pickupLocation",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "MenuPackage": {
+      "title": "MenuPackage",
+      "description": "Item menu, pakej katering, atau pakej upah memasak yang diurus oleh admin.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "enum": ["set_individu", "katering", "upah_memasak", "lauk_tambahan"]
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "priceLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "unitPrice": {
+          "type": "number"
+        },
+        "isQuoteOnly": {
+          "type": "boolean"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "subtitle",
+        "description",
+        "priceLabel",
+        "unitPrice",
+        "isQuoteOnly",
+        "featured",
+        "sortOrder",
+        "imageUrl",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Senarai UID pentadbir tambahan yang diuruskan secara terkawal.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "addedAt"]
+    }
+  },
+  "firestore": {
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Rekod tempahan pelanggan. Admin boleh akses semua; pelanggan hanya boleh cipta dan lihat tempahan miliknya sendiri."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Tetapan harga dan polisi rasmi Dalca Kampung Pisang LEGEN (dokumen utama: pricing)."
+    },
+    "/packages/{packageId}": {
+      "schema": { "$ref": "#/entities/MenuPackage" },
+      "description": "Katalog menu dan pakej yang boleh dikemas kini oleh admin dan dipaparkan secara umum."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Pengurusan akses pentadbir."
+    }
+  }
+}

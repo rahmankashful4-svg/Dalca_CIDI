@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-emerald-deep: #042117;
+  --color-emerald-royal: #062c1e;
+  --color-emerald-pine: #0b3b29;
+  --color-emerald-sage: #1c5740;
+
+  --color-gold-heritage: #c89d3c;
+  --color-gold-bright: #e3bf68;
+  --color-gold-deep: #8f6b1c;
+
+  --color-crimson-royal: #8f1d21;
+  --color-crimson-hover: #a62429;
+  --color-crimson-deep: #6b1316;
+
+  --color-ivory: #f7f5f0;
+  --color-ivory-warm: #efeae0;
+  --color-ink: #14211b;
+  --color-ink-muted: #4d5c55;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle Malay songket diamond lattice pattern for deep emerald sections */
+.songket-bg {
+  background-color: #042117;
+  background-image:
+    radial-gradient(circle at 18% 18%, rgba(227, 191, 104, 0.2), transparent 44%),
+    radial-gradient(circle at 80% 72%, rgba(143, 29, 33, 0.26), transparent 48%),
+    url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 4L52 28L28 52L4 28Z' fill='none' stroke='%23C89D3C' stroke-opacity='0.07' stroke-width='1'/%3E%3Cpath d='M28 16L40 28L28 40L16 28Z' fill='none' stroke='%23C89D3C' stroke-opacity='0.05' stroke-width='1'/%3E%3Ccircle cx='28' cy='28' r='1.5' fill='%23C89D3C' fill-opacity='0.1'/%3E%3C/svg%3E");
+}
+
+/* 3D perspective & depth layers */
+.perspective-stage {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.badge-3d-gold {
+  background: linear-gradient(145deg, #fff0b8 0%, #e0b85a 32%, #c89d3c 62%, #7d5910 100%);
+  box-shadow:
+    0 24px 44px -12px rgba(0, 0, 0, 0.65),
+    0 7px 0 #5b3f08,
+    0 12px 24px rgba(200, 157, 60, 0.28),
+    inset 0 2px 4px rgba(255, 252, 230, 0.9),
+    inset 0 -4px 7px rgba(66, 44, 4, 0.5);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.badge-3d-crimson {
+  background: linear-gradient(145deg, #c63036 0%, #8f1d21 55%, #550d10 100%);
+  box-shadow:
+    0 22px 40px -10px rgba(0, 0, 0, 0.6),
+    0 6px 0 #42090c,
+    inset 0 1px 3px rgba(255, 214, 216, 0.5);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Bevelled gold-rimmed 3D showcase frame */
+.hero-frame-3d {
+  box-shadow:
+    0 38px 76px -18px rgba(0, 0, 0, 0.72),
+    0 12px 0 -4px #5f430b,
+    0 0 0 1.5px rgba(227, 191, 104, 0.52),
+    0 0 42px rgba(200, 157, 60, 0.16);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms ease;
+}
+
+.card-3d-frame {
+  transform-style: preserve-3d;
+  box-shadow:
+    0 24px 48px -16px rgba(4, 33, 23, 0.42),
+    0 6px 0 -2px rgba(143, 107, 28, 0.45),
+    0 0 0 1px rgba(200, 157, 60, 0.32);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 260ms ease;
+}
+
+.card-3d-frame:hover {
+  box-shadow:
+    0 34px 62px -18px rgba(4, 33, 23, 0.55),
+    0 10px 0 -2px rgba(200, 157, 60, 0.65),
+    0 0 0 1.5px rgba(227, 191, 104, 0.7),
+    0 0 32px rgba(227, 191, 104, 0.22);
+}
+
+/* Specular light sheen sweep for 3D graphic polish */
+.sheen-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen-overlay::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 240, 196, 0.22) 50%,
+    transparent 62%
+  );
+  transform: translateX(-65%) rotate(12deg);
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.sheen-overlay:hover::after {
+  transform: translateX(65%) rotate(12deg);
+}
+
+@keyframes steamFloat {
+  0%, 100% {
+    transform: translateZ(72px) translateY(0px);
+  }
+  50% {
+    transform: translateZ(72px) translateY(-8px);
+  }
+}
+
+@keyframes floatSubtle {
+  0%, 100% {
+    transform: translateZ(48px) translateY(0px);
+  }
+  50% {
+    transform: translateZ(48px) translateY(-5px);
+  }
+}
+
+@keyframes auraGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.06);
+  }
+}
+
+.animate-float-slow {
+  animation: steamFloat 5.2s ease-in-out infinite;
+}
+
+.animate-float-mid {
+  animation: floatSubtle 6.4s ease-in-out infinite;
+}
+
+.animate-aura {
+  animation: auraGlow 6s ease-in-out infinite;
+}
+
+.balance-text {
+  text-wrap: balance;
+}
+
+/* Brushed metallic gold 3D display headline */
+.gold-text-3d {
+  background: linear-gradient(180deg, #fff1be 0%, #e5be60 42%, #b88a28 78%, #f0d07c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.58));
+}
+
+/* Header metallic gold CTA button */
+.gold-btn-3d {
+  background: linear-gradient(180deg, #edd184 0%, #c89d3c 55%, #a1761d 100%);
+  box-shadow:
+    0 6px 18px -4px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 250, 224, 0.78),
+    inset 0 -2px 3px rgba(90, 62, 6, 0.35);
+}
+
+.gold-btn-3d:hover {
+  background: linear-gradient(180deg, #f5dd99 0%, #d4ab4a 55%, #ae8024 100%);
+}
+
+/* Scalloped 3D metallic gold RM25 seal */
+.seal-gold-3d {
+  background: radial-gradient(circle at 32% 28%, #fff4c9 0%, #e3bf68 42%, #b78926 78%, #8b6312 100%);
+  box-shadow:
+    0 18px 36px -8px rgba(0, 0, 0, 0.68),
+    inset 0 2px 4px rgba(255, 252, 232, 0.85),
+    inset 0 -3px 6px rgba(72, 48, 4, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-mid,
+  .animate-aura {
+    animation: none;
+  }
+  .hero-frame-3d,
+  .card-3d-frame,
+  .badge-3d-gold,
+  .badge-3d-crimson,
+  .sheen-overlay::after {
+    transition: none;
+    transform: none !important;
+  }
+}
