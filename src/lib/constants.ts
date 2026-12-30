@@ -3,7 +3,10 @@ import { BusinessSettings, MenuPackage, OrderStatus, OrderType } from '../types'
 export const ADMIN_EMAIL = 'rahmankashful4@gmail.com';
 
 export const LOGO_DALCA_CIDI = '/src/assets/images/logo_dalca_cidi_1798639160319.jpg';
-export const HERO_SCENE = '/src/assets/images/hero_dalca_cidi_scene_1798639899788.jpg';
+export const HERO_SCENE = '/src/assets/images/hero_dalca_cidi_luxury_wide_1798650456299.jpg';
+export const HERO_SCENE_DESKTOP = '/src/assets/images/hero_dalca_cidi_luxury_wide_1798650456299.jpg';
+export const HERO_SCENE_MOBILE = '/src/assets/images/hero_kp_mobile_scene_1798651352762.jpg';
+export const DALCA_CLOSEUP = '/src/assets/images/dalca_closeup_steaming_1798650455699.jpg';
 
 export const PICKUP_MAP_URL = 'https://maps.app.goo.gl/rqq9MdSNuzDDGSAw5';
 export const PICKUP_COORDS = '4.469430, 101.049049';
@@ -131,10 +134,14 @@ export function resolvePackageImageUrl(url: string, category: string): string {
   ) {
     return IMAGES.chefKawah;
   }
-  if (url && url.startsWith('/assets/aistudio/')) {
+  if (
+    url &&
+    (url.startsWith('/assets/aistudio/') ||
+      url.startsWith('/src/assets/images/'))
+  ) {
     return url;
   }
-  if (category === 'set_individu') return IMAGES.dalcaSetPlate;
+  if (category === 'set_individu') return DALCA_CLOSEUP;
   if (category === 'katering') return IMAGES.kawahTop;
   if (category === 'upah_memasak') return IMAGES.chefKawah;
   return IMAGES.dalcaPlateAyam;
@@ -183,7 +190,7 @@ export const DEFAULT_PACKAGES: MenuPackage[] = [
     isQuoteOnly: false,
     featured: true,
     sortOrder: 1,
-    imageUrl: IMAGES.dalcaSetPlate,
+    imageUrl: DALCA_CLOSEUP,
   },
   {
     id: 'pkg-bungkus-keluarga',

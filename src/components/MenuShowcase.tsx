@@ -1,7 +1,8 @@
 import { useState, MouseEvent } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, UtensilsCrossed } from 'lucide-react';
 import { MenuPackage, OrderType, PackageCategory } from '../types';
 import {
+  DALCA_CLOSEUP,
   IMAGES,
   formatRM,
   normalizeLegendBrand,
@@ -160,6 +161,73 @@ export function MenuShowcase({
                 </button>
               );
             })}
+          </div>
+        </div>
+
+        {/* Signature Steaming Hot Dalca Feature Showcase */}
+        <div className="mb-10 rounded-2xl overflow-hidden bg-[#042117] border border-[#C89D3C]/45 shadow-2xl grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div className="relative lg:col-span-7 aspect-[4/3] lg:aspect-auto lg:min-h-[340px] overflow-hidden bg-[#031F14]">
+            <FoodImage
+              src={DALCA_CLOSEUP}
+              alt="Hidangan Dalca panas berwap dengan kuah pekat, daging lembut, kentang, cili hijau dan Nasi Minyak"
+              className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 overflow-hidden"
+            >
+              <span className="steam-plume steam-anim-1 absolute w-24 h-28 rounded-full bottom-[28%] left-[40%]" />
+              <span className="steam-plume steam-anim-2 absolute w-20 h-24 rounded-full bottom-[24%] left-[48%]" />
+            </div>
+            <div className="hidden lg:block absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#042117] to-transparent pointer-events-none" />
+          </div>
+
+          <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-center space-y-4 text-[#F7F5F0]">
+            <p className="text-xs font-semibold tracking-wider uppercase text-[#E3BF68]">
+              Menu Utama · Sabtu & Ahad Sahaja
+            </p>
+            <h3 className="font-display text-2xl sm:text-3xl font-bold text-white leading-tight balance-text">
+              Dalca Panas Berempah Pekat & Nasi Minyak Harum
+            </h3>
+            <p className="text-sm text-[#F7F5F0]/80 leading-relaxed">
+              Ketulan daging lembut, ubi kentang empuk, kacang panjang segar, terung dan cili hijau dalam kuah dalca pekat warisan Kampung Pisang, lengkap bersama nasi minyak dan papadam rangup.
+            </p>
+            <div className="pt-1 flex items-baseline gap-2.5">
+              <span className="font-display text-3xl font-bold text-[#F6DE92] tabular-nums">
+                {formatRM(singleSetPrice)}
+              </span>
+              <span className="text-xs text-[#F7F5F0]/70">
+                / set bungkus lengkap
+              </span>
+            </div>
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() =>
+                  onSelectPackage(
+                    'set_individu',
+                    'Set Bungkus Dalca + Nasi Minyak (Sabtu & Ahad)'
+                  )
+                }
+                className="gold-cta-shimmer inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-extrabold text-[#1E1302] cursor-pointer"
+              >
+                <UtensilsCrossed className="w-4 h-4 shrink-0" />
+                <span>Pesan Sekarang</span>
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  onSelectPackage(
+                    'upah_memasak',
+                    'Dalca + Nasi Minyak (Majlis Kenduri)'
+                  )
+                }
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E3BF68] hover:text-white transition-colors cursor-pointer"
+              >
+                <span>Tempahan Kenduri</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
 
