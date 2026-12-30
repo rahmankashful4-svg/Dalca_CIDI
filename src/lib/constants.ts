@@ -5,6 +5,11 @@ export const ADMIN_EMAIL = 'rahmankashful4@gmail.com';
 export const LOGO_DALCA_CIDI = '/src/assets/images/logo_dalca_cidi_1798639160319.jpg';
 export const HERO_SCENE = '/src/assets/images/hero_dalca_cidi_scene_1798639899788.jpg';
 
+export const PICKUP_MAP_URL = 'https://maps.app.goo.gl/rqq9MdSNuzDDGSAw5';
+export const PICKUP_COORDS = '4.469430, 101.049049';
+export const PICKUP_EMBED_URL =
+  'https://www.google.com/maps?q=4.469430,101.049049&z=16&output=embed';
+
 export const IMAGES = {
   posterWoman: '/assets/aistudio/photo_2026-12-30_21-32-06_42a72eb0.jpg',
   posterMan: '/assets/aistudio/photo_2026-12-30_21-32-01_098bf348.jpg',
@@ -162,7 +167,7 @@ export const DEFAULT_SETTINGS: BusinessSettings = {
   deliveryPolicy: 'Ambil sendiri atau penghantaran boleh diminta',
   upahIngredientPolicy: 'Disediakan sepenuhnya oleh pihak LEGEND',
   upahChargePolicy: 'Upah memasak sahaja',
-  pickupLocation: 'Kampung Pisang @ Batu Gajah (sahkan lokasi tepat melalui WhatsApp)',
+  pickupLocation: 'Kampung Pisang @ Batu Gajah, Perak',
 };
 
 export const DEFAULT_PACKAGES: MenuPackage[] = [

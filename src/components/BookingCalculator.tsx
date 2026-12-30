@@ -3,6 +3,7 @@ import {
   Check,
   Copy,
   ExternalLink,
+  MapPin,
   Minus,
   Plus,
   Send,
@@ -20,6 +21,7 @@ import {
   GUEST_PRESETS,
   IMAGES,
   ORDER_TYPE_LABELS,
+  PICKUP_MAP_URL,
   UPAH_MENU_CHOICES,
   VALIDATION_LIMITS,
   formatRM,
@@ -684,6 +686,32 @@ export function BookingCalculator({
                   )}
                 </div>
               )}
+
+              {effectiveTab === 'set_individu' &&
+                deliveryMethod === 'ambil_sendiri' && (
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg bg-[#042117]/5 border border-[#042117]/15 px-4 py-3">
+                    <div className="flex items-start gap-2.5 min-w-0">
+                      <MapPin className="w-4 h-4 text-[#8F1D21] shrink-0 mt-0.5" />
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-[#042117]">
+                          Lokasi Ambil Sendiri
+                        </p>
+                        <p className="text-xs text-[#4D5C55]">
+                          {settings.pickupLocation}
+                        </p>
+                      </div>
+                    </div>
+                    <a
+                      href={PICKUP_MAP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#042117] bg-white border border-[#042117]/25 rounded-md hover:bg-[#042117] hover:text-[#E3BF68] transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <span>Buka Google Maps</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                )}
 
               {(deliveryMethod === 'penghantaran' ||
                 effectiveTab === 'upah_memasak') && (

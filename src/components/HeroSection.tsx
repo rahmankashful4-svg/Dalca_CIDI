@@ -1,6 +1,6 @@
-import { ArrowRight, ConciergeBell, ShoppingBag, Star } from 'lucide-react';
+import { ArrowRight, ConciergeBell, MapPin, ShoppingBag, Star } from 'lucide-react';
 import { BusinessSettings } from '../types';
-import { HERO_SCENE, formatRM } from '../lib/constants';
+import { HERO_SCENE, PICKUP_MAP_URL, formatRM } from '../lib/constants';
 import { FoodImage } from './FoodImage';
 
 interface HeroSectionProps {
@@ -155,7 +155,15 @@ export function HeroSection({
             <span className="mx-2 text-[#C89D3C]" aria-hidden="true">
               •
             </span>
-            <span>Batu Gajah, Perak</span>
+            <a
+              href={PICKUP_MAP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[#F3D98C] hover:text-white underline-offset-4 hover:underline transition-colors"
+            >
+              <MapPin className="w-3.5 h-3.5 shrink-0" />
+              <span>Batu Gajah, Perak</span>
+            </a>
           </p>
         </div>
 

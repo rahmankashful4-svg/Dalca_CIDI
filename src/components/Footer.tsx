@@ -1,6 +1,8 @@
+import { ExternalLink, MapPin } from 'lucide-react';
 import { BusinessSettings } from '../types';
-import { LOGO_DALCA_CIDI } from '../lib/constants';
+import { LOGO_DALCA_CIDI, PICKUP_MAP_URL } from '../lib/constants';
 import { FoodImage } from './FoodImage';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface FooterProps {
   settings: BusinessSettings;
@@ -79,9 +81,18 @@ export function Footer({ settings, onNavigate, onOpenAdmin }: FooterProps) {
           <p className="font-mono text-xs tabular-nums text-[#F7F5F0]/85">
             WhatsApp: {settings.whatsappNumber}
           </p>
-          <p className="text-xs text-[#F7F5F0]/65">
-            {settings.pickupLocation}
-          </p>
+          <a
+            href={PICKUP_MAP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-start gap-1.5 text-xs text-[#F7F5F0]/80 hover:text-[#E3BF68] transition-colors"
+          >
+            <MapPin className="w-3.5 h-3.5 text-[#E3BF68] shrink-0 mt-0.5" />
+            <span className="inline-flex items-center gap-1 flex-wrap">
+              <span>{settings.pickupLocation}</span>
+              <ExternalLink className="w-3 h-3 opacity-80" />
+            </span>
+          </a>
           <button
             type="button"
             onClick={onOpenAdmin}
@@ -89,6 +100,9 @@ export function Footer({ settings, onNavigate, onOpenAdmin }: FooterProps) {
           >
             Jejak Tempahan & Admin
           </button>
+          <div>
+            <PWAInstallButton variant="footer" />
+          </div>
         </div>
       </div>
 

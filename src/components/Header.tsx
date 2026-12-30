@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { LOGO_DALCA_CIDI } from '../lib/constants';
 import { FoodImage } from './FoodImage';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface HeaderProps {
   onNavigate: (sectionId: string) => void;
@@ -128,7 +129,7 @@ export function Header({
               {item.label}
             </button>
           ))}
-          <div className="pt-3">
+          <div className="pt-3 space-y-2.5">
             <button
               type="button"
               onClick={() => handleNav('kalkulator')}
@@ -136,6 +137,10 @@ export function Header({
             >
               Tempah Sekarang
             </button>
+            <PWAInstallButton
+              variant="drawer"
+              onActionComplete={() => setMobileOpen(false)}
+            />
           </div>
         </nav>
       )}

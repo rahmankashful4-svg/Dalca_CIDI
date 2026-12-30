@@ -51,8 +51,11 @@ import { MenuShowcase } from './components/MenuShowcase';
 import { Gallery3DSection } from './components/Gallery3DSection';
 import { UpahMemasakSpotlight } from './components/UpahMemasakSpotlight';
 import { BookingCalculator } from './components/BookingCalculator';
+import { LocationSection } from './components/LocationSection';
 import { AdminDashboard } from './components/AdminDashboard';
 import { Footer } from './components/Footer';
+import { OfflineIndicator } from './components/OfflineIndicator';
+import { PWAInstallButton } from './components/PWAInstallButton';
 
 function loadLocalOrders(): OrderRecord[] {
   try {
@@ -546,6 +549,7 @@ export default function App() {
               onSignInGoogle={handleSignInGoogle}
               onSyncOrderToCloud={handleSyncOrderToCloud}
             />
+            <LocationSection settings={settings} />
           </>
         ) : (
           <AdminDashboard
@@ -585,6 +589,9 @@ export default function App() {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
       />
+
+      <OfflineIndicator />
+      <PWAInstallButton variant="banner" />
 
       {toast && (
         <div
