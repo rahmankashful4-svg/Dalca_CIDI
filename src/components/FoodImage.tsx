@@ -8,6 +8,15 @@ interface FoodImageProps {
   loading?: 'eager' | 'lazy';
 }
 
+function resolveBaseAssetUrl(path: string): string {
+  if (!path) return '';
+  if (/^(https?:|data:|blob:)/.test(path)) return path;
+  const base = import.meta.env.BASE_URL || '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  const cleanPath = path.replace(/^\/+/, '');
+  return `${normalizedBase}${cleanPath}`;
+}
+
 export function FoodImage({
   src,
   alt,
@@ -15,8 +24,9 @@ export function FoodImage({
   loading = 'lazy',
 }: FoodImageProps) {
   const [failed, setFailed] = useState(false);
+  const resolvedSrc = resolveBaseAssetUrl(src);
 
-  if (failed || !src) {
+  if (failed || !resolvedSrc) {
     return (
       <div
         role="img"
@@ -33,7 +43,7 @@ export function FoodImage({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       loading={loading}
       referrerPolicy="no-referrer"
