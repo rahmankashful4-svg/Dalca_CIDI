@@ -58,8 +58,13 @@ export function Header({
             loading="eager"
             className="w-11 h-11 rounded-full object-cover border border-[#E3BF68]/75 shadow-md shrink-0"
           />
-          <span className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#E3BF68] whitespace-nowrap">
-            Dalca CIDI
+          <span className="flex flex-col items-start leading-none text-left">
+            <span className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#E3BF68] whitespace-nowrap">
+              Dalca CIDI
+            </span>
+            <span className="text-[10px] sm:text-[11px] font-medium tracking-wide text-[#F7F5F0]/80 mt-0.5 whitespace-nowrap">
+              Kampung Pisang@Batu Gajah
+            </span>
           </span>
         </button>
 

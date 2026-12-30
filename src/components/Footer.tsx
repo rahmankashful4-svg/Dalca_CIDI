@@ -20,11 +20,11 @@ export function Footer({ settings, onNavigate, onOpenAdmin }: FooterProps) {
               className="w-12 h-12 rounded-full object-cover border border-[#E3BF68]/65 shrink-0"
             />
             <div>
-              <p className="font-display text-xl font-bold text-[#E3BF68]">
+              <p className="font-display text-xl font-bold text-[#E3BF68] leading-tight">
                 Dalca CIDI
               </p>
-              <p className="text-xs text-[#F7F5F0]/75">
-                {settings.businessName}
+              <p className="text-xs font-medium text-[#F7F5F0]/80 mt-0.5">
+                Kampung Pisang@Batu Gajah
               </p>
             </div>
           </div>
